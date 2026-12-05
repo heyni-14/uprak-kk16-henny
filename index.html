@@ -313,18 +313,15 @@ PermitRootLogin no</pre>
                     const label = radio.closest('label');
                     const icon = label.querySelector(`span.option-icon-${idx}-${oIdx}`);
                     
-                    // Reset styling
                     label.className = `option-label-${idx}-${oIdx} flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer transition`;
                     icon.textContent = '';
 
                     if (oIdx === item.a) {
-                        // Jawaban Benar ditandai Hijau
                         label.className += ' border-emerald-500/80 bg-emerald-950/30 text-emerald-300';
                         icon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i> Benar';
                     }
 
                     if (selected && parseInt(selected.value) === oIdx && oIdx !== item.a) {
-                        // Pilihan User yang Salah ditandai Merah
                         label.className += ' border-rose-500/80 bg-rose-950/30 text-rose-300';
                         icon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-400"></i> Pilihan Anda';
                     }
