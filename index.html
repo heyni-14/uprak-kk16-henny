@@ -5,59 +5,345 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Remote Server - SMK Banjar Asri Cimaung</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Library Supabase di Head -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Sembunyikan semua section secara default, kecuali yang aktif */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased">
 
     <!-- Navbar -->
     <nav class="sticky top-0 z-50 bg-blue-950/95 backdrop-blur border-b border-blue-900 shadow-md">
-        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
+        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between overflow-x-auto">
+            <div class="flex items-center gap-3 shrink-0">
                 <div class="flex items-center gap-1.5">
+                    <!-- Pastikan file logo1.jpeg dan logo2.jpeg ada di folder yang sama -->
                     <img src="logo1.jpeg" alt="Logo 1" class="w-8 h-8 rounded object-cover bg-white/10" onerror="this.style.display='none'">
                     <img src="logo2.jpeg" alt="Logo 2" class="w-8 h-8 rounded object-cover bg-white/10" onerror="this.style.display='none'">
                 </div>
-                <div>
+                <div class="hidden sm:block">
                     <h1 class="font-bold text-white text-xs sm:text-sm">SMK BANJAR ASRI CIMAUNG</h1>
+                    <!-- UDAH DIGANTI JADI XI TKJ 3 -->
                     <p class="text-[11px] text-blue-300">XI TKJ 3 • Remote Server</p>
                 </div>
             </div>
-            <div class="flex gap-2 text-xs font-medium">
-                <button onclick="scrollToSection('materi')" class="px-3 py-1.5 rounded-lg text-blue-200 hover:bg-blue-900 transition">Materi</button>
-                <button onclick="scrollToSection('konfig')" class="px-3 py-1.5 rounded-lg text-blue-200 hover:bg-blue-900 transition">SSH</button>
-                <button onclick="scrollToSection('kuis')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white transition">Kuis</button>
+            
+            <!-- Tombol Navigasi Tab -->
+            <div class="flex gap-1 sm:gap-2 text-xs font-medium ml-4">
+                <button onclick="showTab('konsep')" class="tab-btn px-3 py-1.5 rounded-lg text-white bg-blue-600 transition" id="btn-konsep">Konsep</button>
+                <button onclick="showTab('protokol')" class="tab-btn px-3 py-1.5 rounded-lg text-blue-200 hover:bg-blue-900 transition" id="btn-protokol">Protokol</button>
+                <button onclick="showTab('komparasi')" class="tab-btn px-3 py-1.5 rounded-lg text-blue-200 hover:bg-blue-900 transition" id="btn-komparasi">Komparasi</button>
+                <button onclick="showTab('konfig')" class="tab-btn px-3 py-1.5 rounded-lg text-blue-200 hover:bg-blue-900 transition" id="btn-konfig">Konfigurasi</button>
+                <button onclick="showTab('kuis')" class="tab-btn px-3 py-1.5 rounded-lg text-blue-200 hover:bg-blue-900 transition" id="btn-kuis">Kuis & DB</button>
             </div>
         </div>
     </nav>
 
     <!-- Konten Utama -->
-    <main class="max-w-4xl mx-auto px-4 py-8 space-y-10">
+    <main class="max-w-4xl mx-auto px-4 py-8">
 
-        <!-- MATERI -->
-        <section id="materi" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
-            <div>
-                <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Modul Pembelajaran</span>
-                <h2 class="text-2xl font-bold text-white mt-1">Konsep & Protokol Remote Server</h2>
-                <p class="text-slate-300 text-sm mt-2 leading-relaxed">
-                    Remote Server adalah layanan untuk mengakses dan mengontrol komputer server dari jarak jauh melalui jaringan. Berikut 4 protokol utamanya:
-                </p>
+        <!-- TAB 1: KONSEP -->
+        <section id="konsep" class="tab-content active space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+                <div>
+                    <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Modul Pembelajaran</span>
+                    <h2 class="text-2xl font-bold text-white mt-1">Konsep Dasar Remote Server</h2>
+                    <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+                        Remote Server adalah teknologi untuk mengontrol komputer server dari jarak jauh tanpa harus berada di depan perangkat kerasnya menggunakan layanan daemon seperti SSH.
+                    </p>
+                </div>
             </div>
+        </section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                    <div class="flex justify-between items-center font-bold text-blue-400 mb-1">
-                        <span>SSH (Secure Shell)</span>
-                        <span class="text-xs font-mono bg-blue-950 px-2 py-0.5 rounded text-blue-300">Port 22</span>
+        <!-- TAB 2: PROTOKOL -->
+        <section id="protokol" class="tab-content space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+                <h2 class="text-2xl font-bold text-white mt-1">Protokol Utama Remote Server</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm mt-4">
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-center font-bold text-blue-400 mb-1">
+                            <span>SSH (Secure Shell)</span>
+                            <span class="text-xs font-mono bg-blue-950 px-2 py-0.5 rounded text-blue-300">Port 22</span>
+                        </div>
+                        <p class="text-slate-400 text-xs">CLI aman dengan enkripsi penuh untuk mengelola server Linux.</p>
                     </div>
-                    <p class="text-slate-400 text-xs">CLI aman dengan enkripsi penuh untuk mengelola server Linux.</p>
-                </div>
-                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                    <div class="flex justify-between items-center font-bold text-rose-400 mb-1">
-                        <span>Telnet</span>
-                        <span class="text-xs font-mono bg-rose-950 px-2 py-0.5 rounded text-rose-300">Port 23</span>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-center font-bold text-rose-400 mb-1">
+                            <span>Telnet</span>
+                            <span class="text-xs font-mono bg-rose-950 px-2 py-0.5 rounded text-rose-300">Port 23</span>
+                        </div>
+                        <p class="text-slate-400 text-xs">CLI lama tanpa enkripsi (plaintext), sangat rentan disadap.</p>
                     </div>
-                    <p class="text-slate-400 text-xs">CLI lama tanpa enkripsi (plaintext), sangat rentan disadap.</p>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-center font-bold text-cyan-400 mb-1">
+                            <span>RDP (Remote Desktop)</span>
+                            <span class="text-xs font-mono bg-cyan-950 px-2 py-0.5 rounded text-cyan-300">Port 3389</span>
+                        </div>
+                        <p class="text-slate-400 text-xs">Protokol berbasis grafis (GUI) khusus untuk Windows Server.</p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-center font-bold text-indigo-400 mb-1">
+                            <span>VNC</span>
+                            <span class="text-xs font-mono bg-indigo-950 px-2 py-0.5 rounded text-indigo-300">Port 5900</span>
+                        </div>
+                        <p class="text-slate-400 text-xs">Sistem berbagi layar grafis lintas platform.</p>
+                    </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: KOMPARASI -->
+        <section id="komparasi" class="tab-content space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <h2 class="text-2xl font-bold text-white">Komparasi Protokol</h2>
+                <p class="text-slate-400 text-sm mt-2">Materi perbandingan protokol akan segera hadir.</p>
+            </div>
+        </section>
+
+        <!-- TAB 4: KONFIGURASI -->
+        <section id="konfig" class="tab-content space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <h2 class="text-xl font-bold text-white">Instalasi & Konfigurasi SSH (Debian/Ubuntu)</h2>
+                <div class="space-y-3 text-sm">
+                    <div>
+                        <p class="text-blue-300 text-xs mb-1">1. Install OpenSSH Server:</p>
+                        <pre class="bg-slate-950 p-3 rounded-xl text-xs font-mono text-blue-300 border border-slate-800 overflow-x-auto">sudo apt update && sudo apt install openssh-server -y</pre>
+                    </div>
+                    <div>
+                        <p class="text-blue-300 text-xs mb-1">2. Aktifkan & cek status layanan:</p>
+                        <pre class="bg-slate-950 p-3 rounded-xl text-xs font-mono text-blue-300 border border-slate-800 overflow-x-auto">sudo systemctl enable --now ssh && sudo systemctl status ssh</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: KUIS & DATABASE -->
+        <section id="kuis" class="tab-content space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white">Evaluasi Pembelajaran & Simpan Nilai</h2>
+                    <p class="text-slate-400 text-xs mt-1">Jawab soal di bawah ini, nilai akan otomatis tersimpan ke database Supabase.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-blue-400 uppercase mb-1">Nama Lengkap</label>
+                        <!-- UDAH DIGANTI JADI HENNY HADIDJAH -->
+                        <input type="text" id="student-name" placeholder="Henny Hadidjah" class="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-blue-400 uppercase mb-1">Kelas</label>
+                        <!-- UDAH DIGANTI JADI XI TKJ 3 -->
+                        <input type="text" id="student-class" value="XI TKJ 3" class="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div id="quiz-container" class="space-y-4"></div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-800">
+                    <div>
+                        <div class="text-xs text-slate-400">Skor Anda:</div>
+                        <div id="quiz-score" class="text-xl font-bold text-blue-400">Belum dikerjakan</div>
+                        <div id="save-status" class="text-xs text-slate-400 mt-0.5"></div>
+                    </div>
+                    <button id="btn-submit" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition">
+                        Periksa & Simpan Nilai
+                    </button>
+                </div>
+
+                <div class="pt-4 border-t border-slate-800">
+                    <h3 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-database text-blue-400 mr-1.5"></i> Riwayat Nilai Siswa</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-slate-400 font-mono uppercase">
+                                    <th class="py-2 px-3">Nama</th>
+                                    <th class="py-2 px-3">Kelas</th>
+                                    <th class="py-2 px-3">Skor</th>
+                                    <th class="py-2 px-3">Waktu</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard-body" class="divide-y divide-slate-800 text-slate-300">
+                                <tr><td colspan="4" class="py-3 px-3 text-center text-slate-500">Memuat data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-6 text-center text-xs text-slate-500 mt-12">
+        <!-- UDAH DIGANTI JADI XI TKJ 3 -->
+        <p>SMK Banjar Asri Cimaung • XI TKJ 3 • Teknik Komputer dan Jaringan</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- LOGIKA TAB NAVIGASI ---
+        function showTab(tabId) {
+            // 1. Sembunyikan semua konten tab
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // 2. Munculkan konten yang dipilih
+            document.getElementById(tabId).classList.add('active');
+
+            // 3. Reset warna semua tombol tab
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-blue-200 hover:bg-blue-900 transition';
+            });
+
+            // 4. Warnai tombol yang sedang aktif
+            document.getElementById('btn-' + tabId).className = 'tab-btn px-3 py-1.5 rounded-lg text-white bg-blue-600 transition';
+        }
+
+        // --- LOGIKA KUIS & DATABASE ---
+        const SUPABASE_URL = 'https://xfkfddqcmecktlvjfelc.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_nclKCoj1GLmib07PbChAww_jcW_bL-K';
+        let supabaseClient = null;
+
+        try {
+            if (window.supabase) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            }
+        } catch (e) {
+            console.error('Supabase error:', e);
+        }
+
+        const quizData = [
+            { q: "1. Protokol remote CLI yang aman dan terenkripsi adalah?", options: ["Telnet", "SSH", "FTP", "HTTP"], a: 1 },
+            { q: "2. Port default yang digunakan oleh layanan SSH adalah...", options: ["21", "23", "22", "80"], a: 2 },
+            { q: "3. Mengapa Telnet berbahaya jika digunakan di jaringan publik?", options: ["Terlalu cepat", "Plaintext tanpa enkripsi", "Hanya untuk Windows", "Butuh RAM besar"], a: 1 },
+            { q: "4. Protokol GUI remote desktop untuk Windows Server adalah...", options: ["RDP", "VNC", "SSH", "Telnet"], a: 0 },
+            { q: "5. Perintah Linux untuk mengecek status service SSH adalah...", options: ["apt install ssh", "systemctl status ssh", "shutdown -h", "reboot"], a: 1 }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+            container.innerHTML = quizData.map((item, idx) => `
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                    <p class="font-semibold text-white text-xs sm:text-sm mb-3">${item.q}</p>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="q-label-${idx}-${oIdx} flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer text-xs sm:text-sm transition">
+                                <div class="flex items-center gap-2.5">
+                                    <input type="radio" name="q-${idx}" value="${oIdx}" class="text-blue-600 focus:ring-blue-500">
+                                    <span class="text-slate-300">${opt}</span>
+                                </div>
+                                <span class="q-icon-${idx}-${oIdx} font-bold"></span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function submitQuiz() {
+            const nameInput = document.getElementById('student-name');
+            const classInput = document.getElementById('student-class');
+            
+            if (!nameInput || !classInput) return;
+
+            const name = nameInput.value.trim();
+            // Default kelas kalau kosong jadi XI TKJ 3
+            const kelas = classInput.value.trim() || 'XI TKJ 3';
+            const statusEl = document.getElementById('save-status');
+
+            if (!name) {
+                alert('Harap masukkan Nama Lengkap terlebih dahulu!');
+                nameInput.focus();
+                return;
+            }
+
+            let score = 0;
+            quizData.forEach((item, idx) => {
+                const radios = document.querySelectorAll(`input[name="q-${idx}"]`);
+                const selected = document.querySelector(`input[name="q-${idx}"]:checked`);
+
+                radios.forEach((radio, oIdx) => {
+                    const label = radio.closest('label');
+                    const icon = label.querySelector(`.q-icon-${idx}-${oIdx}`);
+
+                    label.className = `q-label-${idx}-${oIdx} flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer text-xs sm:text-sm transition`;
+                    icon.textContent = '';
+
+                    if (oIdx === item.a) {
+                        label.className += ' border-emerald-500 bg-emerald-950/40 text-emerald-200 font-semibold';
+                        icon.innerHTML = '<span class="text-emerald-400 text-[11px]"><i class="fa-solid fa-check mr-1"></i>Benar</span>';
+                    }
+                    if (selected && parseInt(selected.value) === oIdx && oIdx !== item.a) {
+                        label.className += ' border-rose-500 bg-rose-950/40 text-rose-200';
+                        icon.innerHTML = '<span class="text-rose-400 text-[11px]"><i class="fa-solid fa-xmark mr-1"></i>Pilihan Anda</span>';
+                    }
+                });
+
+                if (selected && parseInt(selected.value) === item.a) {
+                    score++;
+                }
+            });
+
+            const finalScore = Math.round((score / quizData.length) * 100);
+            document.getElementById('quiz-score').textContent = `${finalScore}/100 (${score}/5 benar)`;
+            statusEl.textContent = 'Menyimpan ke database...';
+
+            if (!supabaseClient) {
+                statusEl.innerHTML = '<span class="text-rose-400">Koneksi database gagal.</span>';
+                return;
+            }
+
+            const { error } = await supabaseClient.from('hasil_kuis').insert([{
+                nama_siswa: name,
+                kelas: kelas,
+                skor: finalScore,
+                jumlah_benar: score
+            }]);
+
+            if (error) {
+                statusEl.innerHTML = `<span class="text-rose-400">Gagal: ${error.message}</span>`;
+            } else {
+                statusEl.innerHTML = '<span class="text-blue-400 font-semibold"><i class="fa-solid fa-check mr-1"></i>Tersimpan di Supabase!</span>';
+                loadLeaderboard();
+            }
+        }
+
+        const btnSubmit = document.getElementById('btn-submit');
+        if (btnSubmit) {
+            btnSubmit.addEventListener('click', submitQuiz);
+        }
+
+        async function loadLeaderboard() {
+            const tbody = document.getElementById('leaderboard-body');
+            if (!tbody || !supabaseClient) return;
+
+            const { data, error } = await supabaseClient.from('hasil_kuis').select('*').order('created_at', { ascending: false }).limit(5);
+            
+            if (error || !data || data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-3 px-3 text-center text-slate-500">Belum ada data tersimpan.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = data.map(row => `
+                <tr class="hover:bg-slate-800/40 transition">
+                    <td class="py-2 px-3 font-medium text-white">${row.nama_siswa}</td>
+                    <td class="py-2 px-3 text-slate-400">${row.kelas || '-'}</td>
+                    <td class="py-2 px-3 font-bold text-blue-400">${row.skor}/100</td>
+                    <td class="py-2 px-3 text-[11px] text-slate-500">${new Date(row.created_at).toLocaleString('id-ID', {dateStyle: 'short', timeStyle: 'short'})}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Jalankan saat halaman dimuat
+        renderQuiz();
+        loadLeaderboard();
+    </script>
+</body>
+</html>
