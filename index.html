@@ -3,394 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Materi & Kuis Remote Server - SMK Banjar Asri Cimaung</title>
+    <title>Remote Server - SMK Banjar Asri Cimaung</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Library Supabase di Head -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-blue-500 selection:text-white">
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
 
-    <!-- Navbar Biru dengan Dua Logo & Tab Navigasi -->
-    <nav class="sticky top-0 z-50 bg-blue-950/95 backdrop-blur-md border-b border-blue-900 shadow-lg">
-        <div class="max-w-5xl mx-auto px-4">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center gap-3">
-                    <!-- Tempat 2 Logo Sekolah -->
-                    <div class="flex items-center gap-1.5">
-                        <div class="w-9 h-9 rounded-lg bg-white/10 border border-blue-700/60 overflow-hidden flex items-center justify-center shadow">
-                            <img src="logo1.jpeg" alt="Logo 1" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <span style="display:none;" class="text-[10px] font-bold text-white">SMK</span>
-                        </div>
-                        <div class="w-9 h-9 rounded-lg bg-white/10 border border-blue-700/60 overflow-hidden flex items-center justify-center shadow">
-                            <img src="logo2.jpeg" alt="Logo 2" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <span style="display:none;" class="text-[10px] font-bold text-blue-300">TKJ</span>
-                        </div>
-                    </div>
-
-                    <div>
-                        <span class="font-bold text-white text-xs sm:text-sm block leading-tight">SMK BANJAR ASRI CIMAUNG</span>
-                        <span class="text-[11px] sm:text-xs text-blue-300">XI TKJ 3 • Administrasi Remote Server</span>
-                    </div>
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-blue-950/95 backdrop-blur border-b border-blue-900 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5">
+                    <img src="logo1.jpeg" alt="Logo 1" class="w-8 h-8 rounded object-cover bg-white/10" onerror="this.style.display='none'">
+                    <img src="logo2.jpeg" alt="Logo 2" class="w-8 h-8 rounded object-cover bg-white/10" onerror="this.style.display='none'">
                 </div>
-
-                <!-- Menu Tab Desktop -->
-                <div class="hidden md:flex items-center space-x-1.5 text-sm font-medium">
-                    <button type="button" onclick="switchTab('tab-materi')" class="tab-btn px-3.5 py-2 rounded-lg bg-blue-600 text-white transition">1. Materi & Penjelasan</button>
-                    <button type="button" onclick="switchTab('tab-konfig')" class="tab-btn px-3.5 py-2 rounded-lg text-blue-200 hover:bg-blue-900 transition">2. Konfigurasi SSH</button>
-                    <button type="button" onclick="switchTab('tab-kuis')" class="tab-btn px-3.5 py-2 rounded-lg text-blue-200 hover:bg-blue-900 transition">3. Kuis & Nilai DB</button>
-                </div>
-
-                <!-- Tombol Menu HP -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" type="button" class="text-blue-200 hover:text-white p-2 focus:outline-none">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
+                <div>
+                    <h1 class="font-bold text-white text-xs sm:text-sm">SMK BANJAR ASRI CIMAUNG</h1>
+                    <p class="text-[11px] text-blue-300">XI TKJ 3 • Remote Server</p>
                 </div>
             </div>
-        </div>
-
-        <!-- Menu Tab HP -->
-        <div id="mobile-menu" class="hidden md:hidden bg-blue-950 border-b border-blue-900 px-4 py-3 space-y-1.5">
-            <button type="button" onclick="switchTab('tab-materi'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-white bg-blue-900/50">1. Materi & Penjelasan</button>
-            <button type="button" onclick="switchTab('tab-konfig'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-blue-200 hover:bg-blue-900">2. Konfigurasi SSH</button>
-            <button type="button" onclick="switchTab('tab-kuis'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-blue-200 hover:bg-blue-900">3. Kuis & Nilai DB</button>
+            <div class="flex gap-2 text-xs font-medium">
+                <button onclick="scrollToSection('materi')" class="px-3 py-1.5 rounded-lg text-blue-200 hover:bg-blue-900 transition">Materi</button>
+                <button onclick="scrollToSection('konfig')" class="px-3 py-1.5 rounded-lg text-blue-200 hover:bg-blue-900 transition">SSH</button>
+                <button onclick="scrollToSection('kuis')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white transition">Kuis</button>
+            </div>
         </div>
     </nav>
 
     <!-- Konten Utama -->
-    <main class="max-w-4xl mx-auto px-4 py-8">
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-10">
 
-        <!-- TAB 1: MATERI & PENJELASAN -->
-        <div id="tab-materi" class="tab-content space-y-6">
-            <div class="bg-blue-900/20 border border-blue-800/60 rounded-2xl p-6">
-                <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Modul Pembelajaran</span>
-                <h1 class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-2">Konsep Dasar Remote Server</h1>
-                <p class="text-slate-300 text-sm leading-relaxed">
-                    <strong>Remote Server</strong> adalah layanan yang memungkinkan administrator jaringan mengakses, mengendalikan, dan mengonfigurasi komputer server dari jarak jauh melalui jaringan lokal (LAN) maupun internet tanpa harus berada langsung di ruang server.
+        <!-- MATERI -->
+        <section id="materi" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+            <div>
+                <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Modul Pembelajaran</span>
+                <h2 class="text-2xl font-bold text-white mt-1">Konsep & Protokol Remote Server</h2>
+                <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+                    Remote Server adalah layanan untuk mengakses dan mengontrol komputer server dari jarak jauh melalui jaringan. Berikut 4 protokol utamanya:
                 </p>
             </div>
 
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-network-wired text-blue-400"></i> 4 Protokol Remote Access Utama
-                </h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <div class="flex justify-between items-center mb-1.5">
-                            <strong class="text-blue-400 text-base">SSH (Secure Shell)</strong>
-                            <span class="text-xs font-mono bg-blue-950 text-blue-300 px-2 py-0.5 rounded">Port 22</span>
-                        </div>
-                        <p class="text-slate-400 text-xs leading-relaxed">Protokol berbasis teks (CLI) dengan enkripsi penuh. Standar utama untuk mengelola server Linux dan perangkat jaringan secara aman.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                    <div class="flex justify-between items-center font-bold text-blue-400 mb-1">
+                        <span>SSH (Secure Shell)</span>
+                        <span class="text-xs font-mono bg-blue-950 px-2 py-0.5 rounded text-blue-300">Port 22</span>
                     </div>
-
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <div class="flex justify-between items-center mb-1.5">
-                            <strong class="text-rose-400 text-base">Telnet</strong>
-                            <span class="text-xs font-mono bg-rose-950 text-rose-300 px-2 py-0.5 rounded">Port 23</span>
-                        </div>
-                        <p class="text-slate-400 text-xs leading-relaxed">Protokol CLI lama yang mengirimkan data (termasuk password) dalam bentuk <em>plaintext</em> tanpa enkripsi. Sangat rentan disadap.</p>
-                    </div>
-
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <div class="flex justify-between items-center mb-1.5">
-                            <strong class="text-cyan-400 text-base">RDP (Remote Desktop)</strong>
-                            <span class="text-xs font-mono bg-cyan-950 text-cyan-300 px-2 py-0.5 rounded">Port 3389</span>
-                        </div>
-                        <p class="text-slate-400 text-xs leading-relaxed">Protokol buatan Microsoft berbasis grafis (GUI) untuk mengendalikan tampilan layar Windows Server dari jarak jauh.</p>
-                    </div>
-
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <div class="flex justify-between items-center mb-1.5">
-                            <strong class="text-indigo-400 text-base">VNC</strong>
-                            <span class="text-xs font-mono bg-indigo-950 text-indigo-300 px-2 py-0.5 rounded">Port 5900</span>
-                        </div>
-                        <p class="text-slate-400 text-xs leading-relaxed">Sistem berbagi desktop grafis lintas platform (Windows, Linux, macOS) yang mentransmisikan tampilan layar secara langsung.</p>
-                    </div>
+                    <p class="text-slate-400 text-xs">CLI aman dengan enkripsi penuh untuk mengelola server Linux.</p>
                 </div>
-            </div>
-
-            <div class="text-right">
-                <button type="button" onclick="switchTab('tab-konfig')" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition">
-                    Lanjut ke Konfigurasi SSH <i class="fa-solid fa-arrow-right ml-1.5"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- TAB 2: KONFIGURASI SSH -->
-        <div id="tab-konfig" class="tab-content hidden space-y-6">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Panduan Praktikum</span>
-                    <h2 class="text-2xl font-bold text-white mt-1">Instalasi & Konfigurasi OpenSSH (Debian/Ubuntu)</h2>
-                </div>
-
-                <div class="space-y-4">
-                    <div>
-                        <p class="text-sm font-medium text-blue-300 mb-1.5">1. Instal paket OpenSSH Server:</p>
-                        <pre class="bg-slate-950 p-3.5 rounded-xl text-xs sm:text-sm font-mono text-blue-300 border border-slate-800 overflow-x-auto">sudo apt update && sudo apt install openssh-server -y</pre>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                    <div class="flex justify-between items-center font-bold text-rose-400 mb-1">
+                        <span>Telnet</span>
+                        <span class="text-xs font-mono bg-rose-950 px-2 py-0.5 rounded text-rose-300">Port 23</span>
                     </div>
-
-                    <div>
-                        <p class="text-sm font-medium text-blue-300 mb-1.5">2. Aktifkan dan cek status layanan SSH:</p>
-                        <pre class="bg-slate-950 p-3.5 rounded-xl text-xs sm:text-sm font-mono text-blue-300 border border-slate-800 overflow-x-auto">sudo systemctl enable --now ssh
-sudo systemctl status ssh</pre>
-                    </div>
-
-                    <div>
-                        <p class="text-sm font-medium text-blue-300 mb-1.5">3. Pengamanan dasar pada file <code class="text-white">/etc/ssh/sshd_config</code>:</p>
-                        <pre class="bg-slate-950 p-3.5 rounded-xl text-xs sm:text-sm font-mono text-slate-300 border border-slate-800 overflow-x-auto"><span class="text-slate-500"># Ubah port default agar aman dari serangan otomatis</span>
-Port 2222
-<span class="text-slate-500"># Larang login langsung sebagai root</span>
-PermitRootLogin no</pre>
-                    </div>
-
-                    <div>
-                        <p class="text-sm font-medium text-blue-300 mb-1.5">4. Cara akses dari komputer Client:</p>
-                        <pre class="bg-slate-950 p-3.5 rounded-xl text-xs sm:text-sm font-mono text-cyan-300 border border-slate-800 overflow-x-auto">ssh -p 2222 username@192.168.1.10</pre>
-                    </div>
+                    <p class="text-slate-400 text-xs">CLI lama tanpa enkripsi (plaintext), sangat rentan disadap.</p>
                 </div>
-            </div>
-
-            <div class="flex justify-between">
-                <button type="button" onclick="switchTab('tab-materi')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition">
-                    <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali ke Materi
-                </button>
-                <button type="button" onclick="switchTab('tab-kuis')" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition">
-                    Kerjakan Kuis Evaluasi <i class="fa-solid fa-arrow-right ml-1.5"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- TAB 3: KUIS & DATABASE SUPABASE -->
-        <div id="tab-kuis" class="tab-content hidden space-y-6">
-            <div class="bg-blue-900/20 border border-blue-800/60 rounded-2xl p-6">
-                <h2 class="text-xl font-bold text-white mb-1">Evaluasi Pemahaman & Simpan Nilai</h2>
-                <p class="text-blue-300 text-xs sm:text-sm">Isi nama dan kelas Anda, lalu jawab seluruh soal untuk melihat jawaban benar/salah secara langsung dan menyimpan skor ke database Supabase.</p>
-            </div>
-
-            <!-- Input Identitas -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-semibold text-blue-400 uppercase mb-1.5">Nama Lengkap Siswa</label>
-                    <input type="text" id="student-name" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-blue-400 uppercase mb-1.5">Kelas / Jurusan</label>
-                    <input type="text" id="student-class" value="XI TKJ 3" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-blue-500">
-                </div>
-            </div>
-
-            <!-- Soal Kuis -->
-            <div id="quiz-container" class="space-y-4"></div>
-
-            <!-- Hasil & Simpan -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div>
-                    <div class="text-xs text-slate-400">Hasil Skor Anda:</div>
-                    <div id="quiz-score" class="text-2xl font-bold text-blue-400">Belum dikerjakan</div>
-                    <div id="save-status" class="text-xs text-slate-400 mt-1"></div>
-                </div>
-                <button id="btn-submit-quiz" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition shadow-lg shadow-blue-600/30">
-                    Periksa & Simpan ke Database
-                </button>
-            </div>
-
-            <!-- Riwayat Nilai Supabase -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-database text-blue-400"></i> Riwayat Nilai Siswa (Live Supabase)
-                </h3>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm">
-                        <thead>
-                            <tr class="border-b border-slate-800 text-xs font-mono text-slate-400 uppercase">
-                                <th class="py-2.5 px-3">Nama</th>
-                                <th class="py-2.5 px-3">Kelas</th>
-                                <th class="py-2.5 px-3">Skor</th>
-                                <th class="py-2.5 px-3">Waktu</th>
-                            </tr>
-                        </thead>
-                        <tbody id="leaderboard-body" class="divide-y divide-slate-800 text-slate-300">
-                            <tr><td colspan="4" class="py-4 px-3 text-center text-slate-500 text-xs">Memuat data...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-slate-900 py-6 text-center text-xs text-slate-500 mt-10">
-        <p>SMK Banjar Asri Cimaung • XI TKJ 3 • Teknik Komputer dan Jaringan</p>
-    </footer>
-
-    <!-- JavaScript Logic -->
-    <script>
-        const SUPABASE_URL = 'https://xfkfddqcmecktlvjfelc.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_nclKCoj1GLmib07PbChAww_jcW_bL-K';
-        let supabaseClient = null;
-
-        try {
-            if (window.supabase) {
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-            }
-        } catch (e) {
-            console.error('Supabase error:', e);
-        }
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => {
-                el.classList.add('hidden');
-            });
-            const target = document.getElementById(tabId);
-            if (target) target.classList.remove('hidden');
-
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('bg-blue-600', 'text-white');
-                btn.classList.add('text-blue-200', 'hover:bg-blue-900');
-            });
-
-            const buttons = document.querySelectorAll('.tab-btn');
-            if (tabId === 'tab-materi' && buttons[0]) {
-                buttons[0].classList.add('bg-blue-600', 'text-white');
-                buttons[0].classList.remove('text-blue-200');
-            } else if (tabId === 'tab-konfig' && buttons[1]) {
-                buttons[1].classList.add('bg-blue-600', 'text-white');
-                buttons[1].classList.remove('text-blue-200');
-            } else if (tabId === 'tab-kuis' && buttons[2]) {
-                buttons[2].classList.add('bg-blue-600', 'text-white');
-                buttons[2].classList.remove('text-blue-200');
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
-        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
-
-        const quizData = [
-            { q: "1. Protokol remote CLI yang aman dan terenkripsi adalah?", options: ["Telnet", "SSH", "FTP", "HTTP"], a: 1 },
-            { q: "2. Port default yang digunakan oleh layanan SSH adalah...", options: ["21", "23", "22", "80"], a: 2 },
-            { q: "3. Mengapa Telnet berbahaya jika digunakan di jaringan publik?", options: ["Terlalu cepat", "Plaintext tanpa enkripsi", "Hanya untuk Windows", "Butuh RAM besar"], a: 1 },
-            { q: "4. Protokol GUI remote desktop untuk Windows Server adalah...", options: ["RDP", "VNC", "SSH", "Telnet"], a: 0 },
-            { q: "5. Perintah Linux untuk mengecek status service SSH adalah...", options: ["apt install ssh", "systemctl status ssh", "shutdown -h", "reboot"], a: 1 }
-        ];
-
-        function renderQuiz() {
-            const container = document.getElementById('quiz-container');
-            if (!container) return;
-            container.innerHTML = quizData.map((item, idx) => `
-                <div class="quiz-card bg-slate-900 border border-slate-800 rounded-2xl p-5" id="q-block-${idx}">
-                    <p class="font-semibold text-white text-sm mb-3">${item.q}</p>
-                    <div class="space-y-2">
-                        ${item.options.map((opt, oIdx) => `
-                            <label class="option-label-${idx}-${oIdx} flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer transition">
-                                <div class="flex items-center gap-3">
-                                    <input type="radio" name="q-${idx}" value="${oIdx}" class="text-blue-600 focus:ring-blue-500">
-                                    <span class="text-xs sm:text-sm text-slate-300">${opt}</span>
-                                </div>
-                                <span class="option-icon-${idx}-${oIdx} text-xs font-bold"></span>
-                            </label>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        async function submitQuiz() {
-            const nameEl = document.getElementById('student-name');
-            const classEl = document.getElementById('student-class');
-            const statusEl = document.getElementById('save-status');
-            
-            const name = nameEl.value.trim();
-            const kelas = classEl.value.trim() || 'XI TKJ 3';
-            
-            if (!name) { 
-                alert('Harap isi Nama Lengkap Siswa terlebih dahulu!'); 
-                nameEl.focus(); 
-                return; 
-            }
-
-            let score = 0;
-            quizData.forEach((item, idx) => {
-                const radios = document.querySelectorAll(`input[name="q-${idx}"]`);
-                const selected = document.querySelector(`input[name="q-${idx}"]:checked`);
-                
-                radios.forEach((radio, oIdx) => {
-                    const label = radio.closest('label');
-                    const icon = label.querySelector(`span.option-icon-${idx}-${oIdx}`);
-                    
-                    label.className = `option-label-${idx}-${oIdx} flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer transition`;
-                    icon.textContent = '';
-
-                    if (oIdx === item.a) {
-                        label.className += ' border-emerald-500 bg-emerald-950/60 text-emerald-200 font-semibold shadow-md';
-                        icon.innerHTML = '<span class="text-emerald-400 bg-emerald-900/80 px-2.5 py-1 rounded-lg text-xs"><i class="fa-solid fa-check mr-1"></i> Benar</span>';
-                    }
-
-                    if (selected && parseInt(selected.value) === oIdx && oIdx !== item.a) {
-                        label.className += ' border-rose-500 bg-rose-950/60 text-rose-200';
-                        icon.innerHTML = '<span class="text-rose-400 bg-rose-900/80 px-2.5 py-1 rounded-lg text-xs"><i class="fa-solid fa-xmark mr-1"></i> Pilihan Anda</span>';
-                    }
-                });
-
-                if (selected && parseInt(selected.value) === item.a) {
-                    score++;
-                }
-            });
-
-            const finalScore = Math.round((score / quizData.length) * 100);
-            document.getElementById('quiz-score').textContent = `${finalScore}/100 (${score}/5 benar)`;
-
-            statusEl.textContent = 'Menyimpan ke database Supabase...';
-
-            if (!supabaseClient) {
-                statusEl.innerHTML = `<span class="text-rose-400">Koneksi database belum siap.</span>`;
-                return;
-            }
-
-            const { error } = await supabaseClient.from('hasil_kuis').insert([{ 
-                nama_siswa: name, 
-                kelas: kelas, 
-                skor: finalScore, 
-                jumlah_benar: score 
-            }]);
-
-            if (error) {
-                statusEl.innerHTML = `<span class="text-rose-400">Gagal simpan: ${error.message}</span>`;
-            } else {
-                statusEl.innerHTML = `<span class="text-blue-400 font-semibold"><i class="fa-solid fa-check mr-1"></i> Berhasil tersimpan di Supabase!</span>`;
-                loadLeaderboard();
-            }
-        }
-
-        document.getElementById('btn-submit-quiz').addEventListener('click', submitQuiz);
-
-        async function loadLeaderboard() {
-            const tbody = document.getElementById('leaderboard-body');
-            if (!tbody || !supabaseClient) return;
-            
-            const { data, error } = await supabaseClient.from('hasil_kuis').select('*').order('created_at', { ascending: false }).limit(5);
-            if (error || !data || data.length === 0) { 
-                tbody.innerHTML = `<tr><td colspan="4" class="py-4 px-3 text-center text-slate-500 text-xs">Belum ada data nilai tersimpan.</td></tr>`; 
-                return; 
-            }
-            tbody.innerHTML = data.map(row => `
-                <tr class="hover:bg-slate-800/50 transition">
-                    <td class="py-2.5 px-3 font-medium text-white">${row.nama_siswa}</td>
-                    <td class="py-2.5 px-3 text-slate-400">${row.kelas || '-'}</td>
-                    <td class="py-2.5 px-3 font-bold text-blue-400">${row.skor}/100</td>
-                    <td class="py-2.5 px-3 text-xs text-slate-500">${new Date(row.created_at).toLocaleString('id-ID', {dateStyle: 'short', timeStyle: 'short'})}</td>
-                </tr>
-            `).join('');
-        }
-
-        renderQuiz();
-        loadLeaderboard();
-    </script>
-</body>
-</html>
