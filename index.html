@@ -22,9 +22,14 @@
             <div class="flex items-center justify-between h-20">
                 <div class="flex items-center gap-3">
                     <div class="flex items-center gap-2">
-                        <!-- Pastikan nama file gambar di GitHub sesuai: logo1.jpeg dan logo2.jpeg -->
-                        <img src="logo1.jpeg" alt="Logo Yayasan" class="w-10 h-10 object-contain rounded-md bg-white/5 p-0.5 border border-slate-700">
-                        <img src="logo2.jpeg" alt="Logo TKJ SMK" class="w-10 h-10 object-contain rounded-md bg-white/5 p-0.5 border border-slate-700">
+                        <span id="logo1-wrap" class="w-10 h-10 inline-flex items-center justify-center rounded-md bg-white/5 border border-slate-700 overflow-hidden">
+                            <img src="logo1.jpeg" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <span style="display:none;" class="text-[10px] text-cyan-400 font-bold">LOG 1</span>
+                        </span>
+                        <span id="logo2-wrap" class="w-10 h-10 inline-flex items-center justify-center rounded-md bg-white/5 border border-slate-700 overflow-hidden">
+                            <img src="logo2.jpeg" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <span style="display:none;" class="text-[10px] text-cyan-400 font-bold">LOG 2</span>
+                        </span>
                     </div>
                     <div>
                         <span class="font-bold text-white text-sm sm:text-base block leading-tight">SMK BANJAR ASRI CIMAUNG</span>
@@ -42,7 +47,7 @@
                 </div>
 
                 <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white p-2 focus:outline-none"><i class="fa-solid fa-bars text-xl"></i></button>
+                    <button id="mobile-menu-btn" type="button" class="text-slate-300 hover:text-white p-2 focus:outline-none"><i class="fa-solid fa-bars text-xl"></i></button>
                 </div>
             </div>
         </div>
@@ -78,4 +83,290 @@
 
         <section id="protokol" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
             <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-network-wired text-emerald-400"></i> 2. Protokol Utama</h2>
-            <div class="grid grid
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800"><strong class="text-emerald-400 block mb-1">SSH (Port 22)</strong><span class="text-slate-400 text-xs">CLI aman dengan enkripsi kuat untuk server Linux.</span></div>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800"><strong class="text-rose-400 block mb-1">Telnet (Port 23)</strong><span class="text-slate-400 text-xs">CLI lama tanpa enkripsi (plaintext). Berisiko disadap.</span></div>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800"><strong class="text-blue-400 block mb-1">RDP (Port 3389)</strong><span class="text-slate-400 text-xs">GUI remote desktop khusus sistem Windows Server.</span></div>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800"><strong class="text-purple-400 block mb-1">VNC (Port 5900)</strong><span class="text-slate-400 text-xs">GUI remote desktop lintas platform berbasis pixel layar.</span></div>
+            </div>
+        </section>
+
+        <section id="perbandingan" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-table text-amber-400"></i> 3. Komparasi Protokol</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-xs text-slate-400 uppercase font-mono">
+                            <th class="py-3 px-4">Protokol</th><th class="py-3 px-4">Port</th><th class="py-3 px-4">Tipe</th><th class="py-3 px-4">Keamanan</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr><td class="py-3 px-4 font-bold text-emerald-400">SSH</td><td class="py-3 px-4 font-mono">22</td><td class="py-3 px-4">CLI</td><td class="py-3 px-4 text-emerald-400">Terenkripsi</td></tr>
+                        <tr><td class="py-3 px-4 font-bold text-rose-400">Telnet</td><td class="py-3 px-4 font-mono">23</td><td class="py-3 px-4">CLI</td><td class="py-3 px-4 text-rose-400">Plaintext (Tidak Aman)</td></tr>
+                        <tr><td class="py-3 px-4 font-bold text-blue-400">RDP</td><td class="py-3 px-4 font-mono">3389</td><td class="py-3 px-4">GUI</td><td class="py-3 px-4 text-emerald-400">Terenkripsi</td></tr>
+                        <tr><td class="py-3 px-4 font-bold text-purple-400">VNC</td><td class="py-3 px-4 font-mono">5900</td><td class="py-3 px-4">GUI</td><td class="py-3 px-4 text-amber-400">Opsional / Tambahan SSH</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="konfigurasi" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2"><i class="fa-solid fa-terminal text-cyan-400"></i> 4. Konfigurasi OpenSSH Server</h2>
+            <pre class="bg-slate-950 p-4 rounded-xl text-xs sm:text-sm font-mono text-emerald-400 overflow-x-auto border border-slate-800">sudo apt update && sudo apt install openssh-server -y
+sudo systemctl enable --now ssh
+sudo systemctl status ssh</pre>
+        </section>
+
+        <section id="simulasi" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-white mb-2 flex items-center gap-2"><i class="fa-solid fa-laptop-code text-emerald-400"></i> 5. Lab Virtual Terminal SSH</h2>
+            <p class="text-slate-400 text-sm mb-4">Ketik <code class="text-cyan-400">ssh user@192.168.1.10</code> untuk meremote server simulasi.</p>
+            
+            <div class="bg-slate-950 border border-slate-700 rounded-xl overflow-hidden shadow-xl">
+                <div class="bg-slate-900 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs font-mono">
+                    <span id="terminal-title" class="text-slate-400">client@local: ~</span>
+                    <span id="connection-badge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-400">DISCONNECTED</span>
+                </div>
+                <div id="terminal-body" class="p-4 h-64 overflow-y-auto font-mono text-xs sm:text-sm space-y-2 cursor-text">
+                    <div class="text-slate-400">Ketik perintah <span class="text-cyan-400">help</span> untuk melihat daftar perintah.</div>
+                    <div id="terminal-history"></div>
+                    <div class="flex items-center gap-2 pt-1">
+                        <span id="terminal-prompt" class="text-cyan-400 font-bold shrink-0">client@local:~$</span>
+                        <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" class="bg-transparent border-none outline-none text-slate-100 w-full font-mono text-xs sm:text-sm">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kuis" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-white mb-2 flex items-center gap-2"><i class="fa-solid fa-clipboard-question text-cyan-400"></i> 6. Kuis Evaluasi & Supabase</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Nama Lengkap</label>
+                    <input type="text" id="student-name" placeholder="Nama siswa..." class="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Kelas</label>
+                    <input type="text" id="student-class" placeholder="Contoh: XI TKJ 1" class="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500">
+                </div>
+            </div>
+
+            <div id="quiz-container" class="space-y-6 mb-6"></div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950 border border-slate-800 p-5 rounded-xl">
+                <div>
+                    <div class="text-xs text-slate-400">Hasil Skor Anda:</div>
+                    <div id="quiz-score" class="text-xl font-bold text-white">Belum dikerjakan</div>
+                    <div id="save-status" class="text-xs text-slate-400 mt-1"></div>
+                </div>
+                <button id="btn-submit-quiz" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">Periksa & Simpan ke DB</button>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-800">
+                <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2"><i class="fa-solid fa-database text-emerald-400"></i> Riwayat Nilai Siswa (Live Database)</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-xs font-mono text-slate-400 uppercase">
+                                <th class="py-2.5 px-3">Nama</th><th class="py-2.5 px-3">Kelas</th><th class="py-2.5 px-3">Skor</th><th class="py-2.5 px-3">Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body" class="divide-y divide-slate-800 text-slate-300">
+                            <tr><td colspan="4" class="py-3 px-3 text-center text-slate-500 text-xs">Memuat data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-8 text-center text-xs text-slate-500">
+        <div class="flex items-center justify-center gap-2 mb-2 text-slate-300 font-semibold">
+            <span class="w-4 h-4 inline-flex items-center justify-center rounded bg-white/5 overflow-hidden">
+                <img src="logo1.jpeg" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none';">
+            </span>
+            <span>SMK Banjar Asri Cimaung — NetAdminLab</span>
+        </div>
+        <p>Materi Pembelajaran Administrasi Infrastruktur Jaringan Terintegrasi Supabase.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        const SUPABASE_URL = 'https://xfkfddqcmecktlvjfelc.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_nclKCoj1GLmib07PbChAww_jcW_bL-K';
+        let supabaseClient = null;
+        try {
+            if (window.supabase) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            }
+        } catch (e) {
+            console.error('Supabase init error:', e);
+        }
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+        }
+
+        let isConnected = false, awaitingPass = false;
+        const tInput = document.getElementById('terminal-input');
+        const tHist = document.getElementById('terminal-history');
+        const tBody = document.getElementById('terminal-body');
+
+        if (tBody) {
+            tBody.addEventListener('click', () => {
+                if (tInput) tInput.focus();
+            });
+        }
+        
+        function appendOut(html) {
+            if (!tHist) return;
+            const d = document.createElement('div'); 
+            d.innerHTML = html; 
+            tHist.appendChild(d);
+            if (tBody) tBody.scrollTop = tBody.scrollHeight;
+        }
+
+        if (tInput) {
+            tInput.addEventListener('keydown', (e) => {
+                if(e.key === 'Enter') {
+                    const cmd = tInput.value.trim(); 
+                    tInput.value = '';
+                    if(awaitingPass) {
+                        awaitingPass = false; 
+                        tInput.type = 'text';
+                        appendOut(`<span class="text-slate-400">Password diterima... Berhasil login ke server!</span>`);
+                        isConnected = true;
+                        document.getElementById('terminal-prompt').textContent = 'user@ubuntu-server:~$';
+                        document.getElementById('terminal-prompt').className = 'text-emerald-400 font-bold shrink-0';
+                        document.getElementById('connection-badge').textContent = 'CONNECTED';
+                        document.getElementById('connection-badge').className = 'px-2 py-0.5 rounded bg-emerald-950 text-emerald-400';
+                        return;
+                    }
+                    if(!cmd) return;
+                    appendOut(`<span class="text-cyan-400">$</span> ${cmd}`);
+                    if(cmd === 'help') {
+                        appendOut(`<span class="text-slate-300">Perintah: ssh user@192.168.1.10, whoami, ls, systemctl status ssh, exit, clear</span>`);
+                    } else if(cmd === 'clear') {
+                        tHist.innerHTML = '';
+                    } else if(!isConnected && cmd.includes('ssh')) {
+                        appendOut(`<span class="text-amber-400">Masukkan password server:</span>`);
+                        awaitingPass = true; 
+                        tInput.type = 'password';
+                    } else if(isConnected) {
+                        if(cmd === 'whoami') appendOut('user');
+                        else if(cmd === 'ls') appendOut('config.txt  index.html  server.log');
+                        else if(cmd === 'systemctl status ssh') appendOut('● ssh.service - Active: running');
+                        else if(cmd === 'exit') { 
+                            isConnected = false; 
+                            document.getElementById('connection-badge').textContent = 'DISCONNECTED'; 
+                            document.getElementById('connection-badge').className = 'px-2 py-0.5 rounded bg-slate-800 text-slate-400'; 
+                            document.getElementById('terminal-prompt').textContent = 'client@local:~$'; 
+                            document.getElementById('terminal-prompt').className = 'text-cyan-400 font-bold shrink-0'; 
+                            appendOut('Disconnected.'); 
+                        }
+                        else appendOut(`Command not found: ${cmd}`);
+                    } else {
+                        appendOut(`Ketik "ssh user@192.168.1.10" terlebih dahulu.`);
+                    }
+                }
+            });
+        }
+
+        const quizData = [
+            { q: "1. Protokol remote CLI yang aman dan terenkripsi adalah?", options: ["Telnet", "SSH", "FTP", "HTTP"], a: 1 },
+            { q: "2. Port default yang digunakan oleh layanan SSH adalah...", options: ["21", "23", "22", "80"], a: 2 },
+            { q: "3. Mengapa Telnet berbahaya jika digunakan di jaringan publik?", options: ["Terlalu cepat", "Plaintext tanpa enkripsi", "Hanya untuk Windows", "Butuh RAM besar"], a: 1 },
+            { q: "4. Protokol GUI remote desktop untuk Windows Server adalah...", options: ["RDP", "VNC", "SSH", "Telnet"], a: 0 },
+            { q: "5. Perintah Linux untuk mengecek status service SSH adalah...", options: ["apt install ssh", "systemctl status ssh", "shutdown -h", "reboot"], a: 1 }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+            container.innerHTML = quizData.map((item, idx) => `
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800" id="q-block-${idx}">
+                    <p class="font-medium text-white text-sm mb-3">${item.q}</p>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer">
+                                <input type="radio" name="q-${idx}" value="${oIdx}" class="text-cyan-500"> ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function submitQuiz() {
+            const nameEl = document.getElementById('student-name');
+            const classEl = document.getElementById('student-class');
+            const statusEl = document.getElementById('save-status');
+            
+            if (!nameEl) return;
+            const name = nameEl.value.trim();
+            const kelas = classEl ? (classEl.value.trim() || '-') : '-';
+            
+            if(!name) { 
+                alert('Harap isi nama lengkap Anda!'); 
+                nameEl.focus(); 
+                return; 
+            }
+
+            let score = 0;
+            quizData.forEach((item, idx) => {
+                const sel = document.querySelector(`input[name="q-${idx}"]:checked`);
+                if(sel && parseInt(sel.value) === item.a) score++;
+            });
+
+            const finalScore = Math.round((score / quizData.length) * 100);
+            const scoreEl = document.getElementById('quiz-score');
+            if (scoreEl) scoreEl.textContent = `${finalScore}/100 (${score}/5 benar)`;
+
+            if (statusEl) statusEl.textContent = 'Menyimpan ke Supabase...';
+
+            if (!supabaseClient) {
+                if (statusEl) statusEl.innerHTML = `<span class="text-rose-400">Supabase client belum siap.</span>`;
+                return;
+            }
+
+            const { error } = await supabaseClient.from('hasil_kuis').insert([{ nama_siswa: name, kelas: kelas, skor: finalScore, jumlah_benar: score }]);
+            if(error) {
+                if (statusEl) statusEl.innerHTML = `<span class="text-rose-400">Gagal simpan: ${error.message}</span>`;
+            } else {
+                if (statusEl) statusEl.innerHTML = `<span class="text-emerald-400">Berhasil tersimpan di Database!</span>`;
+                loadLeaderboard();
+            }
+        }
+
+        const submitBtn = document.getElementById('btn-submit-quiz');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', submitQuiz);
+        }
+
+        async function loadLeaderboard() {
+            const tbody = document.getElementById('leaderboard-body');
+            if (!tbody || !supabaseClient) return;
+            
+            const { data, error } = await supabaseClient.from('hasil_kuis').select('*').order('created_at', { ascending: false }).limit(5);
+            if(error || !data || data.length === 0) { 
+                tbody.innerHTML = `<tr><td colspan="4" class="py-3 px-3 text-center text-slate-500 text-xs">Belum ada data nilai.</td></tr>`; 
+                return; 
+            }
+            tbody.innerHTML = data.map(row => `
+                <tr>
+                    <td class="py-2.5 px-3 font-medium text-white">${row.nama_siswa}</td>
+                    <td class="py-2.5 px-3 text-slate-400">${row.kelas || '-'}</td>
+                    <td class="py-2.5 px-3 font-bold text-emerald-400">${row.skor}</td>
+                    <td class="py-2.5 px-3 text-xs text-slate-500">${new Date(row.created_at).toLocaleTimeString('id-ID')}</td>
+                </tr>
+            `).join('');
+        }
+
+        renderQuiz();
+        loadLeaderboard();
+    </script>
+</body>
+</html>
