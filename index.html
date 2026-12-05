@@ -97,12 +97,45 @@
         </section>
 
         <!-- TAB 3: KOMPARASI -->
-        <section id="komparasi" class="tab-content space-y-6">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                <h2 class="text-2xl font-bold text-white">Komparasi Protokol</h2>
-                <p class="text-slate-400 text-sm mt-2">Materi perbandingan protokol akan segera hadir.</p>
-            </div>
-        </section>
+<section id="komparasi" class="tab-content space-y-6">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <h2 class="text-2xl font-bold text-white mb-4">Komparasi Protokol Remote Server</h2>
+        
+        <!-- Ini contoh tabel sederhana pakai Tailwind -->
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-slate-300">
+                <thead class="text-xs uppercase bg-slate-800 text-blue-300">
+                    <tr>
+                        <th class="px-4 py-3">Protokol</th>
+                        <th class="px-4 py-3">Keamanan</th>
+                        <th class="px-4 py-3">Tampilan</th>
+                        <th class="px-4 py-3">OS Support</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-slate-700">
+                        <td class="px-4 py-3 font-medium text-white">SSH</td>
+                        <td class="px-4 py-3 text-emerald-400">Sangat Aman (Enkripsi)</td>
+                        <td class="px-4 py-3">CLI (Teks)</td>
+                        <td class="px-4 py-3">Linux, Windows, Mac</td>
+                    </tr>
+                    <tr class="border-b border-slate-700">
+                        <td class="px-4 py-3 font-medium text-white">Telnet</td>
+                        <td class="px-4 py-3 text-rose-400">Tidak Aman (Plaintext)</td>
+                        <td class="px-4 py-3">CLI (Teks)</td>
+                        <td class="px-4 py-3">Multi-platform</td>
+                    </tr>
+                    <tr class="border-b border-slate-700">
+                        <td class="px-4 py-3 font-medium text-white">RDP</td>
+                        <td class="px-4 py-3 text-emerald-400">Aman (Enkripsi)</td>
+                        <td class="px-4 py-3">GUI (Grafis)</td>
+                        <td class="px-4 py-3">Windows</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
 
         <!-- TAB 4: KONFIGURASI -->
         <section id="konfig" class="tab-content space-y-6">
