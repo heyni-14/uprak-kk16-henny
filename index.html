@@ -11,23 +11,34 @@
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-blue-500 selection:text-white">
 
-    <!-- Navbar Biru dengan Tab Navigasi -->
+    <!-- Navbar Biru dengan Dua Logo & Tab Navigasi -->
     <nav class="sticky top-0 z-50 bg-blue-950/95 backdrop-blur-md border-b border-blue-900 shadow-lg">
         <div class="max-w-5xl mx-auto px-4">
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center gap-3">
-                    <span class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white text-sm shadow">SMK</span>
+                    <!-- Tempat 2 Logo Sekolah -->
+                    <div class="flex items-center gap-1.5">
+                        <div class="w-9 h-9 rounded-lg bg-white/10 border border-blue-700/60 overflow-hidden flex items-center justify-center shadow">
+                            <img src="logo1.jpeg" alt="Logo 1" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <span style="display:none;" class="text-[10px] font-bold text-white">SMK</span>
+                        </div>
+                        <div class="w-9 h-9 rounded-lg bg-white/10 border border-blue-700/60 overflow-hidden flex items-center justify-center shadow">
+                            <img src="logo2.jpeg" alt="Logo 2" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <span style="display:none;" class="text-[10px] font-bold text-blue-300">TKJ</span>
+                        </div>
+                    </div>
+
                     <div>
-                        <span class="font-bold text-white text-sm block leading-tight">SMK BANJAR ASRI CIMAUNG</span>
-                        <span class="text-xs text-blue-300">TKJ • Administrasi Remote Server</span>
+                        <span class="font-bold text-white text-xs sm:text-sm block leading-tight">SMK BANJAR ASRI CIMAUNG</span>
+                        <span class="text-[11px] sm:text-xs text-blue-300">XI TKJ 3 • Administrasi Remote Server</span>
                     </div>
                 </div>
 
                 <!-- Menu Tab Desktop -->
                 <div class="hidden md:flex items-center space-x-1.5 text-sm font-medium">
-                    <button type="button" onclick="switchTab('tab-materi', this)" class="tab-btn px-3.5 py-2 rounded-lg bg-blue-600 text-white transition">1. Materi & Penjelasan</button>
-                    <button type="button" onclick="switchTab('tab-konfig', this)" class="tab-btn px-3.5 py-2 rounded-lg text-blue-200 hover:bg-blue-900 transition">2. Konfigurasi SSH</button>
-                    <button type="button" onclick="switchTab('tab-kuis', this)" class="tab-btn px-3.5 py-2 rounded-lg text-blue-200 hover:bg-blue-900 transition">3. Kuis & Nilai DB</button>
+                    <button type="button" onclick="switchTab('tab-materi')" class="tab-btn px-3.5 py-2 rounded-lg bg-blue-600 text-white transition">1. Materi & Penjelasan</button>
+                    <button type="button" onclick="switchTab('tab-konfig')" class="tab-btn px-3.5 py-2 rounded-lg text-blue-200 hover:bg-blue-900 transition">2. Konfigurasi SSH</button>
+                    <button type="button" onclick="switchTab('tab-kuis')" class="tab-btn px-3.5 py-2 rounded-lg text-blue-200 hover:bg-blue-900 transition">3. Kuis & Nilai DB</button>
                 </div>
 
                 <!-- Tombol Menu HP -->
@@ -41,9 +52,9 @@
 
         <!-- Menu Tab HP -->
         <div id="mobile-menu" class="hidden md:hidden bg-blue-950 border-b border-blue-900 px-4 py-3 space-y-1.5">
-            <button type="button" onclick="switchTab('tab-materi', this); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-white bg-blue-900/50">1. Materi & Penjelasan</button>
-            <button type="button" onclick="switchTab('tab-konfig', this); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-blue-200 hover:bg-blue-900">2. Konfigurasi SSH</button>
-            <button type="button" onclick="switchTab('tab-kuis', this); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-blue-200 hover:bg-blue-900">3. Kuis & Nilai DB</button>
+            <button type="button" onclick="switchTab('tab-materi'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-white bg-blue-900/50">1. Materi & Penjelasan</button>
+            <button type="button" onclick="switchTab('tab-konfig'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-blue-200 hover:bg-blue-900">2. Konfigurasi SSH</button>
+            <button type="button" onclick="switchTab('tab-kuis'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-blue-200 hover:bg-blue-900">3. Kuis & Nilai DB</button>
         </div>
     </nav>
 
@@ -212,7 +223,7 @@ PermitRootLogin no</pre>
 
     <!-- Footer -->
     <footer class="bg-slate-950 border-t border-slate-900 py-6 text-center text-xs text-slate-500 mt-10">
-        <p>SMK Banjar Asri Cimaung • Teknik Komputer dan Jaringan</p>
+        <p>SMK Banjar Asri Cimaung • XI TKJ 3 • Teknik Komputer dan Jaringan</p>
     </footer>
 
     <!-- JavaScript Logic -->
@@ -313,17 +324,14 @@ PermitRootLogin no</pre>
                     const label = radio.closest('label');
                     const icon = label.querySelector(`span.option-icon-${idx}-${oIdx}`);
                     
-                    // Reset class dasar
                     label.className = `option-label-${idx}-${oIdx} flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer transition`;
                     icon.textContent = '';
 
-                    // Jika ini kunci jawaban yang benar -> Beri warna Hijau Terang
                     if (oIdx === item.a) {
                         label.className += ' border-emerald-500 bg-emerald-950/60 text-emerald-200 font-semibold shadow-md';
                         icon.innerHTML = '<span class="text-emerald-400 bg-emerald-900/80 px-2.5 py-1 rounded-lg text-xs"><i class="fa-solid fa-check mr-1"></i> Benar</span>';
                     }
 
-                    // Jika user memilih jawaban yang SALAH -> Beri warna Merah Terang
                     if (selected && parseInt(selected.value) === oIdx && oIdx !== item.a) {
                         label.className += ' border-rose-500 bg-rose-950/60 text-rose-200';
                         icon.innerHTML = '<span class="text-rose-400 bg-rose-900/80 px-2.5 py-1 rounded-lg text-xs"><i class="fa-solid fa-xmark mr-1"></i> Pilihan Anda</span>';
